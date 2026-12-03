@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Quizzer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f0ebff;
+            color: #6b46c1;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            color: #1a202c;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #718096;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .score-box {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .score-item span {
+            display: block;
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .score-item strong {
+            font-size: 1.3rem;
+            color: #2d3748;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge">JavaScript Lab 4</span>
+    <h1>Prompt Quizzer</h1>
+    <p>Test your general knowledge! Answer 5 quick pop-up questions and see if you can beat your high score.</p>
+
+    <div class="score-box">
+        <div class="score-item">
+            <span>Last Score</span>
+            <strong id="lastScore">-</strong>
+        </div>
+        <div class="score-item">
+            <span>Best Score</span>
+            <strong id="bestScore">0 / 5</strong>
+        </div>
+    </div>
+
+    <button class="btn" onclick="runQuiz()">Start Quiz</button>
+</div>
+
+<script>
+    // 1. Quiz Questions Array
+    const quizQuestions = [
+        { question: "What is the capital of France?", answer: "paris" },
+        { question: "Which planet is known as the Red Planet?", answer: "mars" },
+        { question: "What is 5 + 7?", answer: "12" },
+        { question: "Who is President of Russia?", answer: "vladimir putin" },
+        { question: "Which language is used for web development?", answer: "javascript" }
+    ];
+
+    // Load saved best score
+    let bestScore = localStorage.getItem("quizBestScore") || 0;
+    document.getElementById("bestScore").innerText = `${bestScore} / ${quizQuestions.length}`;
+
+    // 2. Function to Run the Quiz
+    function runQuiz() {
+        // 3. Score Initialization
+        let score = 0;
+
+        // 4. Loop Through Questions
+        for (let i = 0; i < quizQuestions.length; i++) {
+            // 5. Prompt for User Input
+            const userAnswer = prompt(`Question ${i + 1} of ${quizQuestions.length}:\n${quizQuestions[i].question}`);
+
+            // Exit gracefully if user clicks Cancel
+            if (userAnswer === null) {
+                alert("Quiz cancelled.");
+                return;
+            }
+
+            // 6. Normalize Input & 7. Check Answer
+            if (userAnswer.toLowerCase().trim() === quizQuestions[i].answer.toLowerCase().trim()) {
+                // 8. Immediate Feedback (Correct)
+                alert("Correct! 🎉");
+                score++;
+            } else {
+                // 8. Immediate Feedback (Wrong)
+                alert(`Wrong! The correct answer is: ${quizQuestions[i].answer}`);
+            }
+        }
+
+        // Update scores on the card
+        document.getElementById("lastScore").innerText = `${score} / ${quizQuestions.length}`;
+        if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem("quizBestScore", bestScore);
+            document.getElementById("bestScore").innerText = `${bestScore} / ${quizQuestions.length}`;
+        }
+
+        // Custom end message based on score
+        let message = "Keep practicing!";
+        if (score === quizQuestions.length) message = "Perfect score! Amazing job! 🏆";
+        else if (score >= 3) message = "Great work! 👍";
+
+        // 9. Display Final Score
+        alert(`Quiz Over!\nYour final score is ${score} out of ${quizQuestions.length}.\n${message}`);
+    }
+</script>
+
+</body>
+</html>
